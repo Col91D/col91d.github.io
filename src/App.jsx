@@ -4,6 +4,7 @@ import avatarUrl from '../.agents/page2/avatar.png';
 import patternUrl from '../.agents/page2/pattern.png';
 import LogoLoop from './LogoLoop.jsx';
 import GridScan from './GridScan.tsx';
+import FolderFloat from './FolderFloat.tsx';
 import LegalPage from './LegalPage.jsx';
 import ProfileCard from './ProfileCard.jsx';
 import ProjectPage from './ProjectPage.jsx';
@@ -12,6 +13,7 @@ import ShapeWaves from './ShapeWaves.tsx';
 import { routePath, sitePath } from './sitePath.js';
 
 const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'));
+const PROFILE_FOLDER_ITEMS = ['Développeur amateur', 'LLMs', 'Windows', 'GNU/Linux'];
 
 function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
@@ -193,9 +195,25 @@ function HomePage() {
           <div className="page-two__layout container">
             <div className="profile-intro">
               <h2 id="profile-heading">Salut, moi, c’est Colin.</h2>
-              <p className="lead">
-                Paragraphe
-              </p>
+              <FolderFloat
+                className="profile-intro__folder"
+                items={PROFILE_FOLDER_ITEMS}
+                label="À propos"
+                sublabel=""
+                trigger="hover"
+                closeOnSelect
+                physics
+                drift={0.35}
+                folderColor="var(--color-ink-2)"
+                frontColor="var(--color-ink-2)"
+                paperColor="var(--color-paper)"
+                itemColor="var(--color-paper)"
+                itemTextColor="var(--color-ink)"
+                labelColor="var(--color-paper)"
+                width={180}
+                height={148}
+                spread={100}
+              />
             </div>
 
             <ProfileCard

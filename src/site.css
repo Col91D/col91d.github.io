@@ -251,9 +251,8 @@ main {
   line-height: 0.98;
 }
 
-.profile-intro .lead {
-  margin-top: var(--space-lg);
-  color: var(--color-paper-2);
+.profile-intro__folder {
+  margin-top: var(--space-4xl);
 }
 
 .tools {
