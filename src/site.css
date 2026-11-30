@@ -355,6 +355,140 @@ main {
   margin-top: var(--space-sm);
 }
 
+.projects-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: clip;
+  background: var(--color-wave-background);
+  color: var(--color-paper);
+}
+
+.projects-page__bands {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.projects-page__tape {
+  position: absolute;
+  left: -12%;
+  display: flex;
+  width: 124%;
+  height: clamp(2.5rem, 4vw, 3.25rem);
+  align-items: center;
+  overflow: clip;
+  border-block: 1px solid var(--color-warning-ink);
+  background: var(--color-warning);
+  color: var(--color-warning-ink);
+  transform: rotate(-10deg);
+}
+
+.projects-page__tape--upper {
+  top: 12%;
+}
+
+.projects-page__tape--upper-secondary {
+  top: 20%;
+  opacity: 0.78;
+}
+
+.projects-page__tape--lower {
+  bottom: 16%;
+}
+
+.projects-page__tape--lower-secondary {
+  bottom: 7%;
+  opacity: 0.78;
+}
+
+.projects-page__tape-track {
+  display: flex;
+  width: max-content;
+  flex: none;
+  animation: tape-travel 22s linear infinite;
+}
+
+.projects-page__tape--upper-secondary .projects-page__tape-track,
+.projects-page__tape--lower .projects-page__tape-track {
+  animation-direction: reverse;
+}
+
+.projects-page__tape--lower .projects-page__tape-track {
+  animation-duration: 27s;
+}
+
+.projects-page__tape-label {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-inline: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.4vw, 1.125rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.projects-page__tape-label svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.projects-page__navigation {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-lg) var(--gutter) 0;
+}
+
+.projects-page__message {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3xl) var(--gutter);
+  text-align: center;
+  animation: projects-message-in 650ms var(--ease-out) both;
+}
+
+.projects-page__message h1 {
+  max-width: none;
+  color: var(--color-paper);
+  font-size: clamp(4rem, 20vw, 13rem);
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+
+.projects-page__rule {
+  width: clamp(3rem, 7vw, 5rem);
+  height: 4px;
+  margin-block: var(--space-lg);
+  background: var(--color-warning);
+}
+
+.projects-page__message p {
+  font-size: var(--text-title);
+}
+
+.projects-page__message a {
+  margin-top: var(--space-lg);
+  font-size: var(--text-md);
+}
+
 .loading-screen {
   position: fixed;
   z-index: var(--z-modal);
@@ -386,6 +520,15 @@ main {
   to { transform: rotate(1turn); }
 }
 
+@keyframes tape-travel {
+  to { transform: translateX(-25%); }
+}
+
+@keyframes projects-message-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 60rem) {
   .page-two__layout {
     grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
@@ -400,7 +543,7 @@ main {
   }
 
   .hero__title {
-    font-size: clamp(4.5rem, 22vw, 7rem);
+    font-size: clamp(2.75rem, 22vw, 7rem);
   }
 
   .page-two {
@@ -446,6 +589,20 @@ main {
   .plain-page__content {
     width: calc(100% - var(--space-lg));
   }
+
+  .projects-page__navigation {
+    padding-inline: var(--space-lg);
+  }
+
+  .projects-page__message {
+    padding-inline: var(--space-lg);
+  }
+}
+
+@media (max-width: 20rem) {
+  body {
+    min-width: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -455,7 +612,9 @@ main {
   }
 
   .hero__scroll,
-  .loading-screen__mark {
+  .loading-screen__mark,
+  .projects-page__tape-track,
+  .projects-page__message {
     animation: none;
   }
 }

@@ -60,13 +60,40 @@ export function LegalPage() {
 }
 
 export function ProjectsPage() {
+  useEffect(() => {
+    document.title = 'Projets | Col91D';
+  }, []);
+
   return (
-    <PlainPage title="Projets" activeHref="/projets">
-      <section className="plain-page__section">
-        <h2><a className="text-link" href="/">float()</a></h2>
-        <p>Site personnel de Col91D, avec une animation graphique réalisée en WebGPU.</p>
-        <p>Technologies principales : React, Vite et WebGPU.</p>
+    <main className="projects-page">
+      <div className="projects-page__bands" aria-hidden="true">
+        {['upper', 'upper-secondary', 'lower', 'lower-secondary'].map((band) => (
+          <div className={`projects-page__tape projects-page__tape--${band}`} key={band}>
+            <div className="projects-page__tape-track">
+              {Array.from({ length: 4 }, (_, index) => (
+                <span className="projects-page__tape-label" key={index}>
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M12 3 22 21H2L12 3Z" />
+                    <path d="M12 9v5m0 3h.01" />
+                  </svg>
+                  En construction
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="projects-page__navigation">
+        <SitePillNavigation activeHref="/projets" plainPage />
+      </div>
+
+      <section className="projects-page__message" aria-labelledby="projects-heading">
+        <h1 id="projects-heading">WIP</h1>
+        <span className="projects-page__rule" aria-hidden="true" />
+        <p>Pas encore de projets publics.</p>
+        <a className="text-link" href="/">Retour à l’accueil</a>
       </section>
-    </PlainPage>
+    </main>
   );
 }

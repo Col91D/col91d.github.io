@@ -14,6 +14,7 @@
   --color-rule: oklch(85% 0.009 85); --color-rule-2: oklch(64% 0.010 80);
   --color-wave: #b9b8b8; --color-wave-hover: #f7f5f0; --color-wave-background: #0d0e12;
   --color-grid-lines: #22303a;
+  --color-warning: #ffd21f; --color-warning-ink: #171717;
   --color-accent: #0c7fcc; --color-accent-ink: #001018; --color-focus: #0c7fcc;
   --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif; --font-body: "Source Serif 4", ui-serif, Georgia, serif;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 4px; --shadow-card: none;
