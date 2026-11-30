@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Le site personnel de Col91D, élève au lycée et créateur de ce petit coin du web."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Hallmark · critical first paint · keep the initial canvas dark before app styles load. */
+      :root {
+        --color-wave-background: #0d0e12;
+      }
+
+      html,
+      body {
+        overflow-x: clip;
+        background-color: var(--color-wave-background);
+      }
+    </style>
+    <title>Col91D | float()</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Active JavaScript pour consulter ce site.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      window.hallmarkSlots = (slots) => {
+        for (const [name, source] of Object.entries(slots)) {
+          const slot = document.querySelector(`[data-slot="${name}"]`);
+          if (!slot) continue;
+          const image = new Image();
+          image.src = typeof source === 'string' ? source : source.src;
+          image.alt = (typeof source === 'object' && source.alt) || slot.dataset.alt || '';
+          slot.querySelectorAll(':scope > img').forEach((current) => current.remove());
+          slot.prepend(image);
+        }
+      };
+    </script>
+  </body>
+</html>

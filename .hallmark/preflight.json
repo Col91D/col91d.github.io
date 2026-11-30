@@ -1,0 +1,18 @@
+{
+  "scanned": "2026-11-30",
+  "findings": {
+    "fonts": "System-ui starter stack; no project font assets (src/index.css:18-20)",
+    "palette": "Starter purple/neutral CSS variables (src/index.css:1-15)",
+    "motion": "No motion library; React 19 and Vite 8 (package.json:1-15)",
+    "spacing": "No shared spacing scale in the starter",
+    "framework": "Vite with React; entry in src/main.jsx and index.html"
+  },
+  "preserve": [
+    "Vite and React setup",
+    "Supplied avatar and pattern assets"
+  ],
+  "introduce": [
+    "Editorial theme and tokens",
+    "Canvas wave hero, profile card, pausable logo loop, responsive layout, and legal-link footer"
+  ]
+}

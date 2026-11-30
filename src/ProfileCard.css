@@ -1,0 +1,233 @@
+/* Hallmark · shape: Letter · genre: editorial · theme: Editorial · job: hire · component: interactive ProfileCard · signature: supplied portrait with tilt and holographic glare · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: the supplied portrait's graphic pattern dominates its face. */
+.profile-card {
+  --pc-rotate-x: 0deg;
+  --pc-rotate-y: 0deg;
+  --pc-shift-x: 0px;
+  --pc-shift-y: 0px;
+  --pc-pointer-x: 50%;
+  --pc-pointer-y: 50%;
+  --pc-active: 0;
+  width: 100%;
+  max-width: 340px;
+  justify-self: end;
+  perspective: 1000px;
+  touch-action: pan-y;
+}
+
+.profile-card__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: calc(var(--pc-radius) + var(--space-xs));
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transform: rotateX(var(--pc-rotate-x)) rotateY(var(--pc-rotate-y));
+  transform-style: preserve-3d;
+  transition: transform var(--dur-short) var(--ease-out);
+  will-change: transform;
+}
+
+.profile-card__tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--pc-radius);
+  background: var(--color-ink-2);
+  color: var(--color-paper);
+}
+
+.profile-card__photo {
+  position: absolute;
+  inset: calc(var(--pc-parallax) * -1);
+  width: calc(100% + var(--pc-parallax) * 2);
+  height: calc(100% + var(--pc-parallax) * 2);
+  object-fit: cover;
+  object-position: center top;
+  transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0);
+  pointer-events: none;
+  user-select: none;
+}
+
+.profile-card__holo,
+.profile-card__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.profile-card__tile--labeled::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-ink) 82%, transparent),
+    color-mix(in srgb, var(--color-ink) 48%, transparent) 24%,
+    transparent 58%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.profile-card__holo {
+  background:
+    radial-gradient(
+      circle at var(--pc-pointer-x) var(--pc-pointer-y),
+      color-mix(in oklch, var(--color-paper) 54%, transparent),
+      transparent 42%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--color-accent) 62%, transparent) 0 2px,
+      transparent 2px 9px
+    );
+  background-blend-mode: screen;
+  mix-blend-mode: screen;
+  opacity: calc(var(--pc-holo) * var(--pc-active));
+  -webkit-mask-image: var(--pc-pattern);
+  mask-image: var(--pc-pattern);
+  mask-position: center;
+  mask-repeat: repeat;
+  mask-size: 180% auto;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.profile-card__glare {
+  background: radial-gradient(
+    circle at var(--pc-pointer-x) var(--pc-pointer-y),
+    color-mix(in oklch, var(--color-paper) 42%, transparent),
+    transparent 58%
+  );
+  mix-blend-mode: screen;
+  opacity: calc(var(--pc-glare) * var(--pc-active));
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.profile-card__info {
+  position: absolute;
+  z-index: 2;
+  right: var(--space-lg);
+  bottom: var(--space-md);
+  left: var(--space-lg);
+  color: var(--color-paper);
+}
+
+.profile-card__name {
+  margin: 0;
+  color: inherit;
+  font-size: var(--text-title);
+}
+
+.profile-card__title {
+  margin: var(--space-3xs) 0 0;
+  color: var(--color-paper-2);
+  font-size: var(--text-sm);
+}
+
+.profile-card__image-error {
+  position: absolute;
+  inset: 50% var(--space-lg) auto;
+  color: var(--color-paper);
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.profile-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 44px;
+  padding-inline: var(--space-sm);
+  color: var(--color-paper);
+}
+
+.profile-card__meta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.profile-card__handle {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-card__status {
+  color: var(--color-paper-2);
+  font-size: var(--text-xs);
+}
+
+.profile-card__contact {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding-inline: var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--pc-radius);
+  background: var(--color-ink-2);
+  color: var(--color-paper);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.profile-card__contact svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.profile-card__contact:hover {
+  background: var(--color-ink);
+}
+
+.profile-card__contact:active {
+  transform: translateY(1px);
+}
+
+.profile-card__contact:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.profile-card__contact:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-card__body,
+  .profile-card__photo,
+  .profile-card__holo,
+  .profile-card__contact {
+    transition: none;
+  }
+
+  .profile-card__body {
+    transform: none;
+  }
+
+  .profile-card__photo {
+    transform: none;
+  }
+}

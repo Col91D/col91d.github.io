@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "Letter",
+  "theme": "editorial",
+  "axes": "light/display-condensed/chromatic-green",
+  "hero": "Ledge: centred float() wave-field wordmark",
+  "nav": "edge-aligned",
+  "footer": "colophon",
+  "imagery": "supplied portrait",
+  "entry": "profile letter",
+  "fingerprint": "Centred display|Two-column asymmetric|Hairline rule|Unstyled link|Tightly cropped to the grid|None",
+  "sections": [
+   "Hero",
+   "Profile letter and supplied portrait",
+   "Technology loop",
+   "Legal footer"
+  ],
+  "signature": "wave field cut around float()",
+  "waived": [
+   "59"
+  ],
+  "dismissed": [
+   "77"
+  ],
+  "prompt": "créer le site selon le GUIDE dans .agents",
+  "date": "2026-11-30",
+  "mode": "build"
+ }
+]
