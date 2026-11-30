@@ -25,6 +25,7 @@ export interface GridScanProps extends Omit<HTMLAttributes<HTMLDivElement>, 'sty
   scanDuration?: number;
   scanDelay?: number;
   scanWidth?: number;
+  scanIntensity?: number;
   trail?: number;
   glow?: number;
   autoScan?: boolean;
@@ -56,6 +57,7 @@ type Settings = {
   duration: number;
   delay: number;
   scanWidth: number;
+  scanIntensity: number;
   trail: number;
   glow: number;
   autoScan: boolean;
@@ -525,6 +527,7 @@ export const GridScan = ({
   scanDuration = 2.4,
   scanDelay = 1.6,
   scanWidth = 1,
+  scanIntensity = 1,
   trail = 0.5,
   glow = 0.6,
   autoScan = true,
@@ -549,7 +552,7 @@ export const GridScan = ({
   const [status, setStatus] = useState<Status>('loading');
   const settings: Settings = {
     linesColor: linesColor ?? (lightMode ? '#d4d4d8' : '#4d4757'),
-    scanColor: scanColor ?? (lightMode ? '#0284c7' : '#7dd3fc'),
+    scanColor: scanColor ?? (lightMode ? '#c6d0d5' : '#ffffff'),
     cells: clamp(cells, 2, 40),
     thickness: clamp(lineThickness, 0.5, 4),
     style: STYLES[lineStyle] ?? 0,
@@ -563,6 +566,7 @@ export const GridScan = ({
     duration: clamp(scanDuration, 0.3, 20),
     delay: clamp(scanDelay, 0, 30),
     scanWidth: clamp(scanWidth, 0.2, 5),
+    scanIntensity: clamp(scanIntensity, 0, 1),
     trail: clamp(trail, 0, 1),
     glow: clamp(glow, 0, 1.5),
     autoScan,
@@ -779,7 +783,7 @@ export const GridScan = ({
       gl.uniform1f(ru.uFade, s.depthFade);
       gl.uniform1f(ru.uScanZ, scan.z);
       gl.uniform1f(ru.uScanDir, scan.dir);
-      gl.uniform1f(ru.uScanAlpha, scan.alpha);
+      gl.uniform1f(ru.uScanAlpha, scan.alpha * s.scanIntensity);
       gl.uniform1f(ru.uScanWidth, 0.006 * s.scanWidth);
       gl.uniform1f(ru.uTrail, 0.04 + s.trail * 1.1);
       gl.uniform1f(ru.uReveal, introClock < 1 ? scan.z + 0.05 : 1e4);

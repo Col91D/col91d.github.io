@@ -230,13 +230,6 @@ main {
   padding-block: var(--space-sm);
 }
 
-.pill-nav__brand {
-  color: var(--color-accent);
-  font-family: var(--font-display);
-  font-size: 1.2em;
-  font-weight: 800;
-}
-
 .page-two__layout {
   display: grid;
   flex: 1;
@@ -489,6 +482,47 @@ main {
   font-size: var(--text-md);
 }
 
+.not-found-page {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  background: var(--color-wave-background);
+  color: var(--color-paper);
+}
+
+.not-found-page__navigation {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-lg) var(--gutter) 0;
+}
+
+.not-found-page__message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3xl) var(--gutter);
+  text-align: center;
+}
+
+.not-found-page__message h1 {
+  max-width: none;
+  color: var(--color-grid-scan);
+  font-size: clamp(4rem, 20vw, 13rem);
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+
+.not-found-page__message p {
+  margin-top: var(--space-lg);
+  font-size: var(--text-title);
+}
+
+.not-found-page__message a {
+  margin-top: var(--space-lg);
+}
+
 .loading-screen {
   position: fixed;
   z-index: var(--z-modal);
@@ -588,6 +622,11 @@ main {
 
   .plain-page__content {
     width: calc(100% - var(--space-lg));
+  }
+
+  .not-found-page__navigation,
+  .not-found-page__message {
+    padding-inline: var(--space-lg);
   }
 
   .projects-page__navigation {

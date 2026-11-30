@@ -26,3 +26,6 @@ dist-ssr
 
 #Agent related folder
 .agents
+
+#Hallmark is now ignored
+.hallmark

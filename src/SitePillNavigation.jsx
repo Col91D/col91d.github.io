@@ -1,20 +1,19 @@
 import PillNav from './PillNav.tsx';
+import { sitePath } from './sitePath.js';
 
 function SitePillNavigation({ activeHref, className = '', plainPage = false }) {
+  const homeHref = sitePath('/');
   const items = [
-    { label: 'Accueil', href: plainPage ? '/' : '#home' },
-    { label: 'Profil', href: plainPage ? '/#profile' : '#profile' },
-    { label: 'Projets', href: '/projets' },
-    { label: 'Mentions légales', href: '/mentions-legales' },
+    { label: 'Accueil', href: plainPage ? homeHref : '#home' },
+    { label: 'Profil', href: plainPage ? `${homeHref}#profile` : '#profile' },
+    { label: 'Projets', href: sitePath('/projets') },
+    { label: 'Mentions légales', href: sitePath('/mentions-legales') },
   ];
 
   return (
     <PillNav
-      logo={<span className="pill-nav__brand">C</span>}
-      logoAlt="Accueil Col91D"
-      logoHref={plainPage ? '/' : '#home'}
       items={items}
-      activeHref={activeHref}
+      activeHref={activeHref ? sitePath(activeHref) : undefined}
       defaultActiveIndex={1}
       theme="dark"
       layout="split"
@@ -23,7 +22,7 @@ function SitePillNavigation({ activeHref, className = '', plainPage = false }) {
       itemStyle="pill"
       hoverEffect="fill"
       indicator="dot"
-      highlightColor="var(--color-accent)"
+      highlightColor="var(--color-grid-scan)"
       highlightTextColor="var(--color-accent-ink)"
       barColor="color-mix(in oklch, var(--color-paper) 10%, transparent)"
       textColor="var(--color-paper)"

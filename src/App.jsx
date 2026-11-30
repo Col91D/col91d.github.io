@@ -1,13 +1,17 @@
 
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import avatarUrl from '../.agents/page2/avatar.png';
 import patternUrl from '../.agents/page2/pattern.png';
 import LogoLoop from './LogoLoop.jsx';
 import GridScan from './GridScan.tsx';
-import { LegalPage, ProjectsPage } from './PlainPages.jsx';
+import LegalPage from './LegalPage.jsx';
 import ProfileCard from './ProfileCard.jsx';
+import ProjectPage from './ProjectPage.jsx';
 import SitePillNavigation from './SitePillNavigation.jsx';
 import ShapeWaves from './ShapeWaves.tsx';
+import { routePath, sitePath } from './sitePath.js';
+
+const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'));
 
 function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
@@ -25,7 +29,7 @@ function HomePage() {
     const styles = getComputedStyle(document.documentElement);
     return {
       linesColor: styles.getPropertyValue('--color-grid-lines').trim(),
-      scanColor: styles.getPropertyValue('--color-accent').trim(),
+      scanColor: styles.getPropertyValue('--color-grid-scan').trim(),
     };
   });
   const [waveTypography, setWaveTypography] = useState(() => {
@@ -151,7 +155,7 @@ function HomePage() {
 
           <div className="hero__content">
             <h1 ref={heroTitleRef} className="hero__title" id="hero-title">float()</h1>
-            <p className="hero__project hero__wordmark">A COL91D PROJECT</p>
+            <p className="hero__project hero__wordmark">PORTFOLIO</p>
           </div>
 
           <a className="hero__scroll" href="#profile" aria-label="Défiler jusqu’au profil">
@@ -175,6 +179,7 @@ function HomePage() {
             scanDuration={5}
             scanDelay={3}
             scanWidth={0.45}
+            scanIntensity={0.55}
             trail={0.18}
             glow={0.2}
             interactive={false}
@@ -189,7 +194,7 @@ function HomePage() {
             <div className="profile-intro">
               <h2 id="profile-heading">Salut, moi, c’est Colin.</h2>
               <p className="lead">
-                Élève au lycée, je construis ce petit coin du web.
+                Paragraphe
               </p>
             </div>
 
@@ -197,7 +202,7 @@ function HomePage() {
               avatarUrl={avatarUrl}
               iconUrl={patternUrl}
               name="Col91D"
-              title="Élève au lycée"
+              title="Étudiant"
               handle="col91d"
               status=""
               contactText="Voir GitHub"
@@ -219,9 +224,9 @@ function HomePage() {
           <footer className="page-footer container">
             <span>Col91D</span>
             <nav aria-label="Liens du site">
-              <a className="text-link" href="/projets">Projets</a>
-              <a className="text-link" href="/mentions-legales">Mentions légales</a>
-              <a className="text-link" href="/mentions-legales#donnees-personnelles">Confidentialité</a>
+              <a className="text-link" href={sitePath('/projets')}>Projets</a>
+              <a className="text-link" href={sitePath('/mentions-legales')}>Mentions légales</a>
+              <a className="text-link" href={`${sitePath('/mentions-legales')}#donnees-personnelles`}>Confidentialité</a>
             </nav>
           </footer>
         </section>
@@ -231,11 +236,16 @@ function HomePage() {
 }
 
 function App() {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const path = routePath(window.location.pathname).replace(/\/+$/, '') || '/';
 
+  if (path === '/') return <HomePage />;
   if (path === '/mentions-legales') return <LegalPage />;
-  if (path === '/projets') return <ProjectsPage />;
-  return <HomePage />;
+  if (path === '/projets') return <ProjectPage />;
+  return (
+    <Suspense fallback={null}>
+      <NotFoundPage />
+    </Suspense>
+  );
 }
 
 export default App;
