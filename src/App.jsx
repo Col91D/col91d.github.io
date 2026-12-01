@@ -1,7 +1,5 @@
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import avatarUrl from '../.agents/page2/avatar.png';
-import patternUrl from '../.agents/page2/pattern.png';
 import LogoLoop from './LogoLoop.jsx';
 import GridScan from './GridScan.tsx';
 import FolderFloat from './FolderFloat.tsx';
@@ -13,6 +11,7 @@ import ShapeWaves from './ShapeWaves.tsx';
 import { routePath, sitePath } from './sitePath.js';
 
 const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'));
+const PROFILE_AVATAR_URL = 'https://github.com/Col91D.png';
 const PROFILE_FOLDER1 = ["Vive l'Open Source", "Recherche sur les LLMs", "Never stop learning"];
 const PROFILE_FOLDER2 = ['Prototyper', 'Développer', 'Travailler'];
 
@@ -93,7 +92,7 @@ function HomePage() {
     let minimumTime;
 
     const assetsReady = Promise.all(
-      [avatarUrl, patternUrl].map(async (source) => {
+      [PROFILE_AVATAR_URL].map(async (source) => {
         const image = new Image();
         image.src = source;
 
@@ -237,8 +236,7 @@ function HomePage() {
             </div>
 
             <ProfileCard
-              avatarUrl={avatarUrl}
-              iconUrl={patternUrl}
+              avatarUrl={PROFILE_AVATAR_URL}
               name="Col91D"
               title="Étudiant"
               handle="col91d"
