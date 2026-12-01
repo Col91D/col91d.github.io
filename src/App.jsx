@@ -1,7 +1,7 @@
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import avatarUrl from '../.agents/page2/avatar.png';
-import patternUrl from '../.agents/page2/pattern.png';
+import avatarUrl from './assets/avatar.png';
+import patternUrl from './assets/pattern.png';
 import LogoLoop from './LogoLoop.jsx';
 import GridScan from './GridScan.tsx';
 import FolderFloat from './FolderFloat.tsx';
@@ -14,7 +14,7 @@ import { routePath, sitePath } from './sitePath.js';
 
 const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'));
 const PROFILE_FOLDER1 = ["Vive l'Open Source", "Recherche sur les LLMs", "Never stop learning"];
-const PROFILE_FOLDER2 = ['Prototyper', 'Développer', 'Travailler'];
+const PROFILE_FOLDER2 = ['Prototyper', 'Développer', 'Travailler', 'Pause café'];
 
 function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
