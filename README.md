@@ -1,4 +1,5 @@
+Copyright (c) 2026 licensed under the MIT License.
 
-
-## Special Thanks
-(Reactbits)[https://reactbits.dev] For incredible work on animations
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAcpHqLpnNoPYA0CXUc4QiqB/bELijIQMo//jnO9yyT7Y=
+-----END PUBLIC KEY-----

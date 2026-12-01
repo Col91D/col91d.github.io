@@ -182,3 +182,11 @@
     border-right-color: var(--border);
   }
 }
+
+.profile-intro__folders {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 66px;
+}

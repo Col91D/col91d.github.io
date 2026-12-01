@@ -13,7 +13,8 @@ import ShapeWaves from './ShapeWaves.tsx';
 import { routePath, sitePath } from './sitePath.js';
 
 const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'));
-const PROFILE_FOLDER_ITEMS = ['Développeur amateur', 'LLMs', 'Windows', 'GNU/Linux'];
+const PROFILE_FOLDER1 = ["Vive l'Open Source", "Recherche sur les LLMs", "Never stop learning"];
+const PROFILE_FOLDER2 = ['Prototyper', 'Développer', 'Travailler'];
 
 function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
@@ -191,29 +192,48 @@ function HomePage() {
           <div className="page-two__navigation container">
             <SitePillNavigation className="page-two__pill" />
           </div>
-
           <div className="page-two__layout container">
             <div className="profile-intro">
               <h2 id="profile-heading">Salut, moi, c’est Colin.</h2>
-              <FolderFloat
-                className="profile-intro__folder"
-                items={PROFILE_FOLDER_ITEMS}
-                label="À propos"
-                sublabel=""
-                trigger="hover"
-                closeOnSelect
-                physics
-                drift={0.35}
-                folderColor="var(--color-ink-2)"
-                frontColor="var(--color-ink-2)"
-                paperColor="var(--color-paper)"
-                itemColor="var(--color-paper)"
-                itemTextColor="var(--color-ink)"
-                labelColor="var(--color-paper)"
-                width={180}
-                height={148}
-                spread={100}
-              />
+                <div className="profile-intro__folders">
+                  <FolderFloat
+                  className="profile-intro__folder"
+                  items={PROFILE_FOLDER1}
+                  label="À propos de moi"
+                  sublabel=""
+                  trigger="hover"
+                  closeOnSelect
+                  physics
+                  drift={0.35}
+                  folderColor="var(--color-ink-2)"
+                  frontColor="var(--color-ink-2)"                  paperColor="var(--color-paper)"
+                  itemColor="var(--color-paper)"
+                  itemTextColor="var(--color-ink)"
+                  labelColor="var(--color-paper)"
+                  width={180}
+                  height={148}
+                  spread={100}
+                />
+                <FolderFloat
+                  className="profile-intro__folder"
+                  items={PROFILE_FOLDER2}
+                  label="J'aime bien"
+                  sublabel=""
+                  trigger="hover"
+                  closeOnSelect
+                  physics
+                  drift={0.35}
+                  folderColor="var(--color-ink-2)"
+                  frontColor="var(--color-ink-2)"
+                  paperColor="var(--color-paper)"
+                  itemColor="var(--color-paper)"
+                  itemTextColor="var(--color-ink)"
+                  labelColor="var(--color-paper)"
+                  width={180}
+                  height={148}
+                  spread={100}
+                  />
+                </div>
             </div>
 
             <ProfileCard

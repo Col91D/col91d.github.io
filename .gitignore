@@ -29,3 +29,6 @@ dist-ssr
 
 #Hallmark is now ignored
 .hallmark
+
+#SFX Archive with encryption to prove authenticity
+private.pem.exe
