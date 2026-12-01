@@ -19,7 +19,6 @@ const PROFILE_FOLDER2 = ['Prototyper', 'Développer', 'Travailler', 'Pause café
 function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
   const heroRef = useRef(null);
-  const heroTitleRef = useRef(null);
   const [waveColors] = useState(() => {
     const styles = getComputedStyle(document.documentElement);
     return {
@@ -35,58 +34,6 @@ function HomePage() {
       scanColor: styles.getPropertyValue('--color-grid-scan').trim(),
     };
   });
-  const [waveTypography, setWaveTypography] = useState(() => {
-    const styles = getComputedStyle(document.documentElement);
-    return {
-      fontFamily: styles.getPropertyValue('--font-display').trim(),
-      fontWeight: styles.getPropertyValue('--display-weight').trim() || '800',
-      letterSpacing: 'normal',
-      textSize: 0.3,
-    };
-  });
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const heading = heroTitleRef.current;
-    if (!hero || !heading) return undefined;
-
-    let cancelled = false;
-    const updateMaskTypography = () => {
-      if (cancelled) return;
-      const heroHeight = hero.getBoundingClientRect().height;
-      if (!heroHeight) return;
-
-      const styles = getComputedStyle(heading);
-      const fontSize = Number.parseFloat(styles.fontSize);
-      if (!Number.isFinite(fontSize)) return;
-
-      const next = {
-        fontFamily: styles.fontFamily,
-        fontWeight: styles.fontWeight,
-        letterSpacing: styles.letterSpacing,
-        textSize: fontSize / heroHeight,
-      };
-      setWaveTypography((current) => (
-        current.fontFamily === next.fontFamily
-        && current.fontWeight === next.fontWeight
-        && current.letterSpacing === next.letterSpacing
-        && Math.abs(current.textSize - next.textSize) < 0.001
-          ? current
-          : next
-      ));
-    };
-
-    const observer = new ResizeObserver(updateMaskTypography);
-    observer.observe(hero);
-    observer.observe(heading);
-    updateMaskTypography();
-    void document.fonts.ready.then(updateMaskTypography);
-
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-    };
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -132,8 +79,6 @@ function HomePage() {
       <main id="main">
         <section ref={heroRef} className="hero" id="home" aria-labelledby="hero-title">
           <ShapeWaves
-            text="float()"
-            {...waveTypography}
             shapes="mixed"
             cellSize={16}
             dotSize={0.3}
@@ -157,7 +102,7 @@ function HomePage() {
           />
 
           <div className="hero__content">
-            <h1 ref={heroTitleRef} className="hero__title" id="hero-title">float()</h1>
+            <h1 className="hero__title" id="hero-title">float()</h1>
             <p className="hero__project hero__wordmark">PORTFOLIO</p>
           </div>
 

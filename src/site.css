@@ -57,6 +57,30 @@ main {
   width: 100%;
 }
 
+.mobile-unavailable {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-md);
+  padding: var(--gutter);
+  box-sizing: border-box;
+  color: var(--color-paper);
+  text-align: center;
+}
+
+.mobile-unavailable h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 8vw, 4.5rem);
+}
+
+.mobile-unavailable p {
+  max-width: 32ch;
+  color: var(--color-paper-2);
+  font-size: var(--text-lead);
+}
+
 .hero,
 .page-two {
   position: relative;
