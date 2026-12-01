@@ -9,7 +9,7 @@ d88P"  888                   888          d88P" "Y88b
 888    888  "Y88P"  "Y888888  "Y888        "Y88 88P"
 ```
 ---
-## Personal portfolio made for testing Github Copilot capabilities
+## Personal portfolio made for testing Github Copilot's capabilities
 ![Static Badge](https://img.shields.io/badge/uses-vite-purple?logo=vite) ![Static Badge](https://img.shields.io/badge/uses-react-blue?logo=react)
 
 Made in less than 24 hours using GPT Luna and Copilot, coding was supervised by a human at all times.
