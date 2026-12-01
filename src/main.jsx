@@ -9,7 +9,7 @@ if (isMobileDevice()) {
   root.innerHTML = `
     <main class="mobile-unavailable" aria-labelledby="mobile-unavailable-title">
       <h1 id="mobile-unavailable-title">Oups, pas encore disponible pour mobiles.</h1>
-      <p>Veuillez charger la page sur PC pour continuer</p>
+      <p>Veuillez charger la page sur un PC pour continuer</p>
     </main>
   `
 } else {
